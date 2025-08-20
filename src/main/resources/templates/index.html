@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanskar Thapa |Backend Java developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-pattern {
+            background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.1) 90%);
+        }
+
+        .skill-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+
+        .project-overlay {
+            transition: all 0.4s ease;
+            transform: translateY(100%);
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-2 {
+            animation: float 8s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .floating-3 {
+            animation: float 5s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .5s, opacity 1s;
+        }
+
+        .ripple:active:after {
+            transform: scale(0, 0);
+            opacity: .3;
+            transition: 0s;
+        }
+
+        .text-gradient {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            opacity: 0.1;
+            z-index: -1;
+            filter: blur(30px);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-slate-800 antialiased">
+    <div class="blob -top-40 -right-40"></div>
+    <div class="blob bottom-0 left-0" style="transform: rotate(180deg);"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-gradient">ST</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-indigo-600 transition">Home</a>
+                    <a href="#about" class="hover:text-indigo-600 transition">About</a>
+                    <a href="#skills" class="hover:text-indigo-600 transition">Skills</a>
+                    <a href="#projects" class="hover:text-indigo-600 transition">Projects</a>
+                    <a href="#contact" class="hover:text-indigo-600 transition">Contact</a>
+                </div>
+                <button class="md:hidden">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center hero-pattern">
+        <div class="max-w-6xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mt-20 md:mt-0">
+                <h4 class="text-lg text-indigo-600 font-medium">Hello, I'm</h4>
+                <h1 class="text-5xl md:text-6xl font-bold mt-2 mb-4">Sanskar Thapa</h1>
+                <h2 class="text-3xl md:text-4xl font-medium mb-6">
+                    <span class="relative inline-block">
+                        <span class="text-gradient">Java Developer</span>
+                        <span class="absolute -bottom-1 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 to-purple-600"></span>
+                    </span>
+                </h2>
+                <p class="text-lg text-slate-600 mb-8 max-w-lg">
+                   
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#contact" class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-full font-medium ripple transition hover:shadow-lg hover:translate-y-[-2px]">
+                        Contact Me
+                    </a>
+                    <a href="#projects" class="px-6 py-3 border border-slate-300 text-slate-700 rounded-full font-medium transition hover:bg-slate-100 hover:translate-y-[-2px]">
+                        View Work
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative mt-16 md:mt-0">
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 mx-auto">
+                    <img th:src="@{/images/pp2.jpg}" alt="Profile image of Alex Carter, a professional developer wearing glasses and smiling" class="absolute w-full h-full object-cover rounded-full border-4 border-white shadow-xl z-10 floating">
+                    <div class="absolute -inset-6 rounded-full bg-gradient-to-r from-indigo-400 to-purple-500 opacity-20 blur-xl floating-2"></div>
+                    <div class="absolute -inset-3 rounded-full bg-gradient-to-r from-indigo-300 to-purple-400 opacity-10 blur-md floating-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 relative">
+                About Me
+                <span class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full"></span>
+            </h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-12 md:mb-0 flex justify-center">
+                    <div class="w-64 h-64 rounded-lg overflow-hidden shadow-lg transform rotate-3 hover:rotate-0 transition duration-500">
+                        <img th:src="@{/images/pp2.jpg}" alt="Alex Carter working on a laptop in a modern office environment with plants in the background" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="md:w-2/3 md:pl-12">
+                   <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+    I'm a passionate Backend developer currently diving deep into the world of Java and Spring Boot, with a growing expertise in both backend and frontend technologies. My journey in tech began out of curiosity and turned into a lifelong obsession — every project I build teaches me something new and fuels my desire to improve.
+</p>
+<p class="text-lg text-slate-600 mb-6 leading-relaxed">
+    I specialize in Core Java,JPA,HIBERNATE,JDBC,Swing Framework & Spring Boot and I'm always exploring ways to integrate powerful backends with engaging frontends. I love crafting user-focused applications that not only work well but feel intuitive and responsive. Clean code, strong logic, and user experience are at the heart of my development process.
+</p>
+<p class="text-lg text-slate-600 leading-relaxed">
+    Outside of code, I’m often buried in tech tutorials, music playlists, or exploring new tools and libraries to stay ahead. For me, building software is more than a skill — it's a creative process that connects ideas, design, and real-world needs.
+</p>
+<div class="mt-8 flex flex-wrap gap-4">
+    <div class="flex items-center">
+        <div class="w-3 h-3 rounded-full bg-indigo-500 mr-2"></div>
+        <span class="text-slate-700">Actively Building Projects</span>
+    </div>
+    <div class="flex items-center">
+        <div class="w-3 h-3 rounded-full bg-purple-500 mr-2"></div>
+        <span class="text-slate-700">Skilled in Core Java,JPA,HIBERNATE,JDBC,Swing Framework & Spring Boot</span>
+    </div>
+    <div class="flex items-center">
+        <div class="w-3 h-3 rounded-full bg-indigo-400 mr-2"></div>
+        <span class="text-slate-700">Backend Knowledge</span>
+    </div>
+    <div class="flex items-center">
+        <div class="w-3 h-3 rounded-full bg-purple-400 mr-2"></div>
+        <span class="text-slate-700">Problem Solver by Nature</span>
+    </div>
+</div>
+                   
+                        </div>
+                    </div>
+                </div>
+       
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-12 relative">
+            My Skills
+            <span class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full"></span>
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Core Java -->
+            <div class="skill-card bg-white p-6 rounded-xl">
+                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fab fa-java text-yellow-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Core Java</h3>
+                <p class="text-slate-600 text-sm">Object-oriented programming and core Java APIs</p>
+            </div>
+
+            <!-- Spring Boot -->
+            <div class="skill-card bg-white p-6 rounded-xl">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-leaf text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Spring Boot</h3>
+                <p class="text-slate-600 text-sm">RESTful APIs and enterprise-level Java backend</p>
+            </div>
+
+            <!-- JPA & Hibernate -->
+            <div class="skill-card bg-white p-6 rounded-xl">
+                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-database text-indigo-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">JPA & Hibernate</h3>
+                <p class="text-slate-600 text-sm">ORM and database management in Java</p>
+            </div>
+
+            <!-- JDBC -->
+            <div class="skill-card bg-white p-6 rounded-xl">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-plug text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">JDBC</h3>
+                <p class="text-slate-600 text-sm">Low-level DB connectivity with SQL</p>
+            </div>
+
+            <!-- Swing -->
+            <div class="skill-card bg-white p-6 rounded-xl">
+                <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-window-maximize text-pink-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Swing</h3>
+                <p class="text-slate-600 text-sm">Building desktop GUI apps in Java</p>
+            </div>
+
+            <!-- Thymeleaf -->
+            <div class="skill-card bg-white p-6 rounded-xl">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-code text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Thymeleaf</h3>
+                <p class="text-slate-600 text-sm">Dynamic server-side HTML templates</p>
+            </div>
+
+            <!-- HTML -->
+            <div class="skill-card bg-white p-6 rounded-xl">
+                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fab fa-html5 text-orange-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">HTML</h3>
+                <p class="text-slate-600 text-sm">Semantic structure and markup</p>
+            </div>
+
+            <!-- CSS -->
+            <div class="skill-card bg-white p-6 rounded-xl">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fab fa-css3-alt text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">CSS</h3>
+                <p class="text-slate-600 text-sm">Responsive and modern styling</p>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 relative">
+                Featured Projects
+                <span class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full"></span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            
+                <!-- Project 1 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg relative">
+                    <div class="h-60 overflow-hidden">
+                        <img th:src="@{/images/ss2.png}" alt="Dashboard interface of a task management application with progress charts and to-do lists" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold bg-indigo-100 text-indigo-600 rounded-full mb-2">Full Stack</span>
+                        <h3 class="font-bold text-xl mb-2">Hostel Management System</h3>
+                        <p class="text-slate-600 mb-4">A Hostel management tool built individually with Java Springboot.</p>
+                    </div>
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 to-slate-900/20 p-6 flex items-end">
+                        <div>
+                            <h3 class="text-white font-bold text-xl mb-2">Student Managemnet System</h3>
+                            <p class="text-slate-200 mb-4">Used Thymeleaf and bootstrap for frontend, Java Springboot for backend, MySQL for data storage.</p>
+                            <div class="flex space-x-3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg relative">
+                    <div class="h-60 overflow-hidden">
+                        <img th:src="@{/images/ss3.png}" alt="E-commerce product listing page with clean layout and featured items" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold bg-purple-100 text-purple-600 rounded-full mb-2">E-commerce</span>
+                        <h3 class="font-bold text-xl mb-2">Ecom shopping site</h3>
+                        <p class="text-slate-600 mb-4">Modern e-commerce platform with  product management.</p>
+                    </div>
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 to-slate-900/20 p-6 flex items-end">
+                        <div>
+                            <h3 class="text-white font-bold text-xl mb-2">Ecomm</h3>
+                            <p class="text-slate-200 mb-4">Used Thymeleaf and bootstrap for frontend, Java Springboot for backend, MySQL for data storage..</p>
+                            
+                        </div>
+                    </div>
+                </div>
+               </div> 
+                <!-- Project 3 -->
+                 <div class="project-card rounded-xl overflow-hidden shadow-lg relative">
+                    <div class="h-60 overflow-hidden">
+                        <img th:src="@{/images/ss4.png}" alt="AI chatbot" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold bg-indigo-100 text-indigo-600 rounded-full mb-2">Full Stack</span>
+                        <h3 class="font-bold text-xl mb-2">AI Chatbot</h3>
+                        <p class="text-slate-600 mb-4">An AI chatbot built individually with Java,SpringAI,OPENAIAPI.</p>
+                    </div>
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 to-slate-900/20 p-6 flex items-end">
+                        <div>
+                            <h3 class="text-white font-bold text-xl mb-2"> AI chatbot</h3>
+                            <p class="text-slate-200 mb-4">Used Thymeleaf and bootstrap for frontend, Java SpringAI and OPENAI API for backend.</p>
+                            <div class="flex space-x-3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 relative">
+                Get In Touch
+                <span class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full"></span>
+            </h2>
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-6">Let's talk about your project</h3>
+                        <p class="text-slate-600 mb-6">
+                           I’m currently studying Computer Science with a focus on Artificial Intelligence and am open to internship opportunities. If you'd like to collaborate or discuss potential roles, feel free to reach out!
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-500">Email</p>
+                                    <p class="font-medium">thapasanskardev@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-500">Location</p>
+                                    <p class="font-medium">Kathmandu, Nepal</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone-alt text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-500">Phone</p>
+                                    <p class="font-medium">9842403376</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4 mt-8">
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-indigo-100 hover:text-indigo-600 transition">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-blue-100 hover:text-blue-600 transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-blue-400 hover:text-white transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-orange-500 hover:text-white transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-slate-900 text-slate-400">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="text-xl font-bold text-white mb-2">Sanskar Thapa</div>
+                    <p class="text-sm">Building digital experiences that matter</p>
+                </div>
+               
+            </div>
+            <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm mb-4 md:mb-0">© 2025 Sanskar Thapa. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="/privacy" class="text-sm hover:text-white transition">Privacy Policy</a>
+                    <a href="/terms" class="text-sm hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.skill-card, .project-card');
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initialize elements with opacity 0 for animation
+        document.querySelectorAll('.skill-card, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Mobile menu toggle would go here
+        // const mobileMenuButton = document.querySelector('.md\\:hidden');
+        // const mobileMenu = document.querySelector('.mobile-menu'); // You'd need to create this
+        // mobileMenuButton.addEventListener('click', () => {
+        //     mobileMenu.classList.toggle('hidden');
+        // });
+    </script>
+</body>
+</html>
